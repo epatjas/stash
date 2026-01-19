@@ -1,0 +1,721 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-color: #FAF9F6;
+  --bg-color-dark: #F4F3ED;
+  --text-color: #1a1a1a;
+  --input-bg: var(--bg-color-dark);
+  --button-bg: #1a1a1a;
+  --button-text: #ffffff;
+  --available-color: #4ade80;
+  --reserved-color: #fb923c;
+  --border-radius: 24px;
+  --border-radius-sm: 16px;
+  --shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.04);
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: 'TikTok Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.serif {
+  font-family: 'Libre Baskerville', Georgia, serif;
+}
+
+.italic {
+  font-style: italic;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+input {
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: inherit;
+  background: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* App container */
+.app {
+  height: 100%;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .app {
+    max-width: 600px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app {
+    max-width: 800px;
+  }
+}
+
+/* Screen layouts */
+.screen {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-color);
+  position: relative;
+}
+
+/* Header */
+.header {
+  padding: 16px 24px;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+/* Home screen */
+.home-screen {
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.home-screen .title {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 36px;
+  font-weight: 400;
+  text-align: center;
+  margin-bottom: 24px;
+  line-height: 1.2;
+}
+
+@media (min-width: 768px) {
+  .home-screen .title {
+    font-size: 48px;
+  }
+}
+
+.search-container {
+  width: 100%;
+  display: flex;
+  background-color: var(--input-bg);
+  border-radius: 100px;
+  padding: 6px;
+  gap: 8px;
+}
+
+.search-container input {
+  flex: 1;
+  padding: 16px 24px;
+  font-size: 16px;
+  background: transparent;
+}
+
+.search-container input::placeholder {
+  color: #888;
+}
+
+.search-button {
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  padding: 16px 32px;
+  border-radius: 100px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Bottom button */
+.bottom-button-container {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+}
+
+.bottom-button {
+  background-color: white;
+  color: var(--text-color);
+  padding: 14px 24px;
+  border-radius: 24px;
+  font-size: 16px;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+
+/* Map screen */
+.map-screen {
+  position: relative;
+}
+
+.map-screen .leaflet-container {
+  height: 100%;
+  width: 100%;
+}
+
+/* Custom map markers */
+.custom-marker {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.marker-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.marker-dot.available {
+  background-color: var(--available-color);
+}
+
+.marker-dot.reserved {
+  background-color: var(--reserved-color);
+}
+
+.marker-label {
+  background: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+
+/* Item sheet */
+.item-sheet {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  background: white;
+  border-radius: 48px;
+  padding: 28px 32px 32px;
+  box-shadow: var(--shadow);
+  z-index: 1001;
+  transform: translateY(calc(100% + 32px));
+  transition: transform 0.3s ease-out;
+}
+
+.item-sheet.open {
+  transform: translateY(0);
+}
+
+.item-sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.item-owner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.owner-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #f0e6f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  overflow: hidden;
+}
+
+.owner-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.owner-name {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-style: italic;
+  font-size: 16px;
+}
+
+.availability-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  padding: 8px 14px;
+  background-color: #e8f5e9;
+  border-radius: 100px;
+}
+
+.availability-badge.reserved {
+  background-color: #fff3e0;
+}
+
+.availability-badge .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.availability-badge.available .dot {
+  background-color: var(--available-color);
+}
+
+.availability-badge.reserved .dot {
+  background-color: var(--reserved-color);
+}
+
+.item-name {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 8px;
+  margin-top: 20px;
+}
+
+.item-address {
+  font-size: 16px;
+  color: #1a1a1a;
+  margin-bottom: 24px;
+}
+
+.message-button {
+  width: 100%;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  padding: 18px;
+  border-radius: 100px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Signup modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 2000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 48px;
+  width: 100%;
+  max-width: 430px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .modal-content {
+    max-width: 600px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .modal-content {
+    max-width: 800px;
+  }
+}
+
+.modal-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 32px;
+  font-size: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0e6f6;
+  border-radius: 50%;
+}
+
+.form-input {
+  width: 100%;
+  background-color: var(--input-bg);
+  padding: 20px 28px;
+  border-radius: 100px;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.form-input::placeholder {
+  color: #888;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 16px 0 32px;
+}
+
+.checkbox-container input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  accent-color: var(--button-bg);
+}
+
+.checkbox-label {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.checkbox-label a {
+  text-decoration: underline;
+}
+
+.form-spacer {
+  flex: 1;
+}
+
+.register-button {
+  width: 100%;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  padding: 18px;
+  border-radius: 100px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Add stuff grid */
+.add-stuff-screen {
+  padding: 24px;
+}
+
+.add-stuff-screen .title {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 28px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.items-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 100px;
+}
+
+.grid-item {
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: var(--border-radius);
+  padding: 20px 24px;
+  font-size: 16px;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.grid-item.selected {
+  border-color: var(--button-bg);
+  background: #fafafa;
+}
+
+.grid-item .checkmark {
+  font-size: 20px;
+}
+
+/* Chat screen */
+.chat-screen {
+  background: #FAF9F6;
+  padding: 16px;
+}
+
+.chat-card {
+  background: #FAF9F6;
+  border-radius: 48px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.chat-header {
+  display: flex;
+  align-items: flex-start;
+  padding: 24px 28px;
+  gap: 16px;
+}
+
+.back-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: var(--shadow);
+  border: none;
+  cursor: pointer;
+}
+
+.chat-user {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.chat-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #f0e6f6;
+  margin-bottom: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.chat-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chat-name {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 28px;
+}
+
+.message {
+  max-width: 80%;
+  padding: 16px 20px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.message.sent {
+  background: #F4F3ED;
+  margin-left: auto;
+}
+
+.message.received {
+  background: white;
+  margin-right: auto;
+}
+
+.chat-input-container {
+  background: white;
+  border-radius: 48px;
+  padding: 28px 32px 32px;
+  box-shadow: var(--shadow);
+  margin: 16px;
+  margin-top: 0;
+}
+
+.chat-input-label {
+  font-size: 12px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.chat-input-text {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  background: transparent;
+}
+
+.quick-replies {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.quick-reply {
+  background: var(--bg-color);
+  padding: 12px 20px;
+  border-radius: 100px;
+  font-size: 14px;
+  border: none;
+}
+
+.send-button {
+  width: 100%;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  padding: 18px;
+  border-radius: 100px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.send-button:disabled {
+  opacity: 0.5;
+}
+
+/* My stuff screen */
+.my-stuff-screen {
+  padding: 24px;
+}
+
+.my-stuff-screen .header {
+  padding: 0;
+  margin-bottom: 24px;
+}
+
+.stuff-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 100px;
+}
+
+.stuff-item {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stuff-item-name {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.stuff-item-status {
+  font-size: 14px;
+  color: #666;
+}
+
+.stuff-item-status.lent {
+  color: var(--reserved-color);
+}
+
+/* Verification step */
+.verification-code {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.verification-code input {
+  width: 48px;
+  height: 56px;
+  text-align: center;
+  font-size: 24px;
+  background: var(--input-bg);
+  border-radius: 12px;
+}
+
+/* Back button in modals */
+.modal-back {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--input-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+/* Loading state */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--input-bg);
+  border-top-color: var(--button-bg);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Leaflet overrides */
+.leaflet-control-attribution {
+  display: none;
+}
+
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.leaflet-control-zoom a {
+  border: none !important;
+  border-radius: 8px !important;
+}
